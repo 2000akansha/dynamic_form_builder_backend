@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      font-size: 14px;
+      background: #f1f3f6;
+      margin: 0;
+      padding: 20px;
+      color: #222;
+    }
+
+    .invoice-box {
+      max-width: 950px;
+      margin: auto;
+      background: #fff;
+      padding: 35px;
+      border-radius: 14px;
+      border: 1px solid #ccc;
+      box-shadow: 0 6px 25px rgba(0, 0, 0, 0.15);
+    }
+
+    /* -------- HEADER -------- */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 4px solid #0d47a1;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+    }
+
+    .header .logo img {
+      height: 70px;
+      width: auto;
+    }
+
+    .header .project-name {
+      text-align: right;
+    }
+
+    .header .project-name h1 {
+      margin: 0;
+      font-size: 26px;
+      color: #0d47a1;
+      font-weight: 700;
+    }
+
+    .header .project-name h2 {
+      margin: 5px 0 0;
+      font-size: 17px;
+      color: #333;
+      font-weight: 500;
+    }
+
+    /* -------- SECTION HEADINGS -------- */
+    h2 {
+      margin: 25px 0 12px;
+      color: #0d47a1;
+      border-bottom: 2px solid #0d47a1;
+      padding-bottom: 6px;
+      font-size: 18px;
+      font-weight: 600;
+    }
+
+    /* -------- TABLE -------- */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 14px;
+    }
+
+    table th, table td {
+      border: 1px solid #bbb;
+      padding: 12px 14px;
+      text-align: left;
+    }
+
+    table th {
+      background: #0d47a1;
+      color: #fff;
+      font-weight: 600;
+      text-transform: uppercase;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    table tr:nth-child(even) {
+      background: #f5f7fa;
+    }
+
+    table tr:hover {
+      background: #e3f2fd;
+    }
+
+    .total-row td {
+      font-weight: bold;
+      background: #bbdefb;
+      color: #0d47a1;
+      font-size: 15px;
+    }
+
+    .watermark {
+      position: fixed;
+      top: 35%;
+      left: 15%;
+      font-size: 100px;
+      color: rgba(255, 0, 0, 0.2);
+      transform: rotate(-45deg);
+      z-index: 9999;
+      pointer-events: none;
+      font-weight: 900;
+    }
+
+    /* -------- FOOTER -------- */
+    .footer {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 12px;
+      color: #555;
+    }
+
+    .footer p:first-child {
+      font-weight: 600;
+      font-size: 13px;
+      color: #0d47a1;
+    }
+  </style>
+</head>
+<body>
+  <% if (booking.status === "4") { %>
+  <div class="watermark">CANCELLED</div>
+  <% } %>
+
+  <div class="invoice-box">
+
+    <!-- HEADER WITH LOGO + PROJECT NAME -->
+    <div class="header">
+      <div class="logo">
+                        <img src="https://sdajk.erent.co.in:1017/uploads/invoice_logo/SSSSDA.png" alt="Project Logo">
+
+
+                <!-- <img src="https://sdajk.erent.co.in:1016/uploads/invoice_logo/SSSSDA.png" alt="Project Logo"> -->
+
+                <!-- <img src="http://34.131.50.154:1016/uploads/invoice_logo/SSSSDA.png" alt="Project Logo"> -->
+
+        <!-- <img src="http://localhost:1059/uploads/invoice_logo/SSSSDA.png" alt="Project Logo"> -->
+
+                <!-- <img src="http://localhost:1059/uploads/invoice_logo/SSSSDA.png" alt="Project Logo"> -->
+
+      </div>
+      <div class="project-name">
+        <h1>Srinagar Development Authority</h1>
+        <h2>Payment Invoice</h2>
+      </div>
+    </div>
+
+    <% const latestPayment = payments.find(p => p.paymentStatus === "paid") || payments[0]; %>
+
+    <% if (latestPayment) { %>
+    <h2>Payment Information</h2>
+    <table>
+      <!-- <tr>
+        <th>Order ID</th>
+        <td><%= latestPayment.orderId %></td>
+      </tr> -->
+      <tr>
+        <th>Transaction Number</th>
+        <td><%= latestPayment.paymentGatewayTxnId || "N/A" %></td>
+      </tr>
+      <tr>
+        <th>Payment Method</th>
+        <td><%= latestPayment.paymentMode || "N/A" %></td>
+      </tr>
+      <tr>
+        <th>Payment Date & Time</th>
+        <td><%= latestPayment.paymentDateTime ? latestPayment.paymentDateTime : "N/A" %></td>
+      </tr>
+    </table>
+    <% } else { %>
+      <p>No payment records found.</p>
+    <% } %>
+<% if (booking.status == 4) { %>
+  <h2>Cancellation Details</h2>
+  <table>
+    <% if (cancelledByDetails?.name && cancelledByDetails.name !== "N/A") { %>
+      <tr>
+        <th>Cancelled By</th>
+        <td><%= cancelledByDetails.name %></td>
+      </tr>
+    <% } %>
+
+    <% if (booking.cancellationDate && booking.cancellationDate !== "N/A") { %>
+      <tr>
+        <th>Cancellation Date</th>
+        <td><%= booking.cancellationDate %></td>
+      </tr>
+    <% } %>
+
+    <% if (booking.cancellationReason && booking.cancellationReason !== "N/A") { %>
+      <tr>
+        <th>Reason</th>
+        <td><%= booking.cancellationReason %></td>
+      </tr>
+    <% } %>
+
+    <% if (cancelledByDetails?.phoneNumber && cancelledByDetails.phoneNumber !== "N/A") { %>
+      <tr>
+        <th>Phone</th>
+        <td><%= cancelledByDetails.phoneNumber %></td>
+      </tr>
+    <% } %>
+
+    <% if (cancelledByDetails?.email && cancelledByDetails.email !== "N/A") { %>
+      <tr>
+        <th>Email</th>
+        <td><%= cancelledByDetails.email %></td>
+      </tr>
+    <% } %>
+  </table>
+<% } %>
+
+    <h2>Customer Details</h2>
+    <table>
+      <tr>
+        <th>Name</th>
+        <td><%= customer.name || "N/A" %></td>
+      </tr>
+      <tr>
+        <th>Mobile</th>
+        <td><%= customer.phoneNumber || "N/A" %></td>
+      </tr>
+      <tr>
+        <th>Email</th>
+        <td><%= customer.email || "N/A" %></td>
+      </tr>
+    </table>
+
+    <h2>Booking Details</h2>
+    <table>
+       <tr>
+        <th>Booking Id</th>
+        <td><%= booking.propertyUniqueBookingId || "N/A" %></td>
+      </tr>
+      <tr>
+        <th>Purpose</th>
+        <td><%= booking.bookingPurpose || "N/A" %></td>
+      </tr>
+      <tr>
+        <th>Booked Dates</th>
+        <td><%= booking.bookedFromDate %> to <%= booking.bookedUptoDate %></td>
+      </tr>
+    </table>
+
+    <h2>Amount Breakdown</h2>
+    <table>
+      <tr>
+        <th>Description</th>
+        <th>Amount (₹)</th>
+      </tr>
+      <tr>
+        <td>Base Amount</td>
+        <td><%= booking.baseAmount %></td>
+      </tr>
+      <tr>
+        <td>Tax (<%= booking.taxPercentage %>)</td>
+        <td><%= booking.taxAmount %></td>
+      </tr>
+      <tr class="total-row">
+        <td>Booking Amount</td>
+        <td><%= booking.bookingAmount %> <% if (booking.beforeRoundoffAmount) { %>
+      (<%= booking.beforeRoundoffAmount %>)
+    <% } %>
+  </td>
+</tr>
+      <% if (booking.status === "4" && latestPayment) { %>
+      <tr>
+        <td>Cancellation Charges</td>
+        <td><%= latestPayment.cancellationAmountCharge || "0" %></td>
+      </tr>
+      <tr class="total-row">
+        <td>Total Refund Amount</td>
+        <td><%= latestPayment.amountToBeRefunded || "0" %></td>
+      </tr>
+      <% } %>
+    </table>
+
+    <p style="margin-top:10px; font-size:14px;">
+      <b>Amount in Words:</b>
+      <% if (booking.status === "4") { %>
+        <%= refAmountWords || "N/A" %>
+      <% } else { %>
+        <%= amountWords || "N/A" %>
+      <% } %>
+    </p>
+
+    <div class="footer">
+      <p>Thank you for your payment!</p>
+      <p><i>This is a computer generated invoice and does not require a signature.</i></p>
+    </div>
+  </div>
+</body>
+</html>
